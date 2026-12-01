@@ -1,5 +1,5 @@
 import * as Sentry from '@sentry/vue'
-import { MONITORING_EXCLUDED_INTEGRATIONS, sanitizeMonitoringEvent, scrubSensitiveData } from '@hxroom/shared'
+import { MONITORING_EXCLUDED_INTEGRATIONS, isBotUserAgent, sanitizeMonitoringEvent, scrubSensitiveData } from '@hxroom/shared'
 
 // Fehlerüberwachung (GlitchTip über das Sentry-SDK). Ohne NUXT_PUBLIC_SENTRY_DSN bleibt sie aus.
 //
@@ -8,7 +8,8 @@ import { MONITORING_EXCLUDED_INTEGRATIONS, sanitizeMonitoringEvent, scrubSensiti
 // Sitzungsaufzeichnung, keine Konsolenausgaben, kein Benutzer. Tokens werden entfernt.
 export default defineNuxtPlugin((nuxtApp) => {
   const { public: { apiUrl, sentryDsn, sentryEnvironment, sentryRelease } } = useRuntimeConfig()
-  if (!sentryDsn) return
+  // Crawler rendern die Seite mit knappem Budget und brechen Abrufe ab – Fehler ohne Besucher.
+  if (!sentryDsn || isBotUserAgent(navigator.userAgent)) return
 
   Sentry.init({
     app: nuxtApp.vueApp,

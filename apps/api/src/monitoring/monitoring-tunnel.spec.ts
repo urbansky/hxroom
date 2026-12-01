@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 // Die Bereinigung liegt in @hxroom/shared (ohne eigene Tests) und wird hier mitgeprüft.
-import { sanitizeMonitoringEvent, scrubSensitiveData, scrubSensitiveText } from '@hxroom/shared';
+import { isBotUserAgent, sanitizeMonitoringEvent, scrubSensitiveData, scrubSensitiveText } from '@hxroom/shared';
 import { MinuteRateLimiter, parseAllowedDsns, resolveTunnelTarget } from './monitoring-tunnel';
 
 const COACH_DSN = 'https://51c38b40c50f4d83b6f63fb8e3d7dbce@errors.hxcode.io/2';
@@ -81,6 +81,24 @@ describe('sanitizeMonitoringEvent', () => {
       query_string: 'token=[Filtered]',
       headers: { 'user-agent': 'Firefox' },
     });
+  });
+});
+
+describe('isBotUserAgent', () => {
+  it('erkennt Crawler', () => {
+    // Aus GlitchTip-Issue 9: Googles Renderer, ohne „bot/“ und ohne Kontakt-URL
+    expect(isBotUserAgent('Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.8103.78 Mobile Safari/537.36 (compatible; GoogleOther)')).toBe(true);
+    expect(isBotUserAgent('Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)')).toBe(true);
+    expect(isBotUserAgent('Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)')).toBe(true);
+    expect(isBotUserAgent('Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; GPTBot/1.2; +https://openai.com/gptbot)')).toBe(true);
+    expect(isBotUserAgent('facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)')).toBe(true);
+  });
+
+  it('lässt echte Browser und HeadlessChrome durch', () => {
+    expect(isBotUserAgent('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/19.1 Safari/605.1.15')).toBe(false);
+    expect(isBotUserAgent('Mozilla/5.0 (Linux; Android 13; CUBOT KingKong 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Mobile Safari/537.36')).toBe(false);
+    expect(isBotUserAgent('Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/141.0.0.0 Safari/537.36')).toBe(false);
+    expect(isBotUserAgent(undefined)).toBe(false);
   });
 });
 

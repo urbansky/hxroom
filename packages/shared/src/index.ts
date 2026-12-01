@@ -48,6 +48,7 @@ export {
 } from './terms.js';
 export {
   MONITORING_EXCLUDED_INTEGRATIONS,
+  isBotUserAgent,
   sanitizeMonitoringEvent,
   scrubSensitiveData,
   scrubSensitiveText,

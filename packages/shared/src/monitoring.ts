@@ -38,6 +38,19 @@ export function scrubSensitiveData<T>(value: T): T {
  */
 export const MONITORING_EXCLUDED_INTEGRATIONS: readonly string[] = ['Console', 'BrowserSession', 'ConversationId'];
 
+// Crawler und Prüfdienste: „…bot/1.0“ (Googlebot, bingbot, GPTBot …), eine Kontakt-URL im
+// User-Agent („+http://…“) oder ein bekannter Name ohne beides. Googles Renderer bricht etwa
+// Abrufe ab, sobald sein Budget erschöpft ist, und erzeugte so Fehler ohne echten Besucher.
+// Bewusst nicht „bot“ allein (das Smartphone „Cubot“) und nicht HeadlessChrome, mit dem auch
+// eigene Browsertests (Playwright) laufen.
+const BOT_USER_AGENT =
+  /bot\/|crawler|spider|\+https?:\/\/|GoogleOther|Google-InspectionTool|Chrome-Lighthouse|facebookexternalhit/i;
+
+/** Ob ein User-Agent zu einem Crawler gehört – dessen Fehler meldet das SDK gar nicht erst. */
+export function isBotUserAgent(userAgent: string | null | undefined): boolean {
+  return !!userAgent && BOT_USER_AGENT.test(userAgent);
+}
+
 interface MonitoringRequest {
   method?: string;
   url?: string;

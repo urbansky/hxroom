@@ -1,7 +1,12 @@
 import type { App } from 'vue';
 import type { Router } from 'vue-router';
 import * as Sentry from '@sentry/vue';
-import { MONITORING_EXCLUDED_INTEGRATIONS, sanitizeMonitoringEvent, scrubSensitiveData } from '@hxroom/shared';
+import {
+  MONITORING_EXCLUDED_INTEGRATIONS,
+  isBotUserAgent,
+  sanitizeMonitoringEvent,
+  scrubSensitiveData,
+} from '@hxroom/shared';
 import { apiUrl } from './utils/api';
 
 /**
@@ -14,7 +19,8 @@ import { apiUrl } from './utils/api';
  */
 export function initMonitoring(app: App, router: Router) {
   const dsn = import.meta.env.VITE_SENTRY_DSN;
-  if (!dsn) return;
+  // Crawler rendern die Seite mit knappem Budget und brechen Abrufe ab – Fehler ohne Besucher.
+  if (!dsn || isBotUserAgent(navigator.userAgent)) return;
 
   Sentry.init({
     app,
