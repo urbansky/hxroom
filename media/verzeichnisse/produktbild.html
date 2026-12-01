@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<!-- Quelle für media/verzeichnisse/produktbild.png (1600 × 1000, gerendert mit Faktor 2):
+     Produktbild für Software-Verzeichnisse wie European Alternatives. Groß das Gespräch aus Sicht
+     der Klientin (videocall.png, aufgenommen mit der echten Oberfläche und zwei Kamerabildern),
+     davor zwei Karten: der Buchungskalender (Ausschnitt aus apps/landing/public/screens/booking-page.webp)
+     und der Einlass aus dem Warteraum. -->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face {
+    font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 300 600;
+    src: url('../../packages/ui/theme/fonts/cormorant-garamond-latin-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'DM Sans'; font-style: normal; font-weight: 300 500;
+    src: url('../../packages/ui/theme/fonts/dm-sans-latin.woff2') format('woff2');
+  }
+  html, body { margin: 0; }
+  .bild {
+    position: relative; overflow: hidden;
+    width: 1600px; height: 1000px;
+    background: linear-gradient(135deg, #5C6E5B, #3b483a);
+    font-family: 'DM Sans', sans-serif; color: #2e3a2d;
+  }
+  .ringe { position: absolute; left: 1600px; top: 1000px; width: 0; height: 0; }
+  .ringe i {
+    position: absolute; border-radius: 50%; transform: translate(-50%, -50%);
+    width: var(--d); height: var(--d);
+    border: 1px solid rgba(245, 240, 232, var(--o));
+  }
+
+  /* Helle Fläche hinter dem Browserfenster */
+  .flaeche {
+    position: absolute; left: 70px; top: 56px; right: 70px; bottom: 56px;
+    border-radius: 40px;
+    background:
+      radial-gradient(circle at 90% 0%, rgba(181, 147, 90, 0.22), transparent 50%),
+      #F5F0E8;
+    box-shadow: 0 40px 90px -40px rgba(0, 0, 0, 0.5);
+  }
+
+  .fenster {
+    position: absolute; left: 150px; top: 112px; width: 1240px;
+    border-radius: 16px; overflow: hidden;
+    border: 1px solid rgba(46, 58, 45, 0.12);
+    background: #fff;
+    box-shadow: 0 30px 70px -30px rgba(46, 58, 45, 0.5);
+  }
+  .leiste {
+    position: relative; height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 18px;
+    background: #EFE9DE; border-bottom: 1px solid rgba(46, 58, 45, 0.1);
+  }
+  .leiste i { width: 12px; height: 12px; border-radius: 50%; background: #DCD4C6; }
+  .adresse {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    padding: 6px 26px; border-radius: 8px; background: #fff;
+    font-size: 16px; color: #2e3a2d; letter-spacing: 0.01em;
+  }
+  .fenster > img { display: block; width: 100%; height: auto; }
+
+  .karte {
+    position: absolute; border-radius: 22px; background: #fff;
+    box-shadow: 0 24px 60px -18px rgba(30, 38, 29, 0.45), 0 2px 6px rgba(30, 38, 29, 0.08);
+  }
+  .kopf {
+    font-size: 14px; letter-spacing: 0.16em; text-transform: uppercase; color: #634d2c;
+  }
+
+  /* Buchungskalender: Ausschnitt mit Kalender und freien Zeiten */
+  .kalender { left: 36px; bottom: 44px; padding: 20px 22px 22px; }
+  .kalender .kopf { margin-bottom: 12px; }
+  .ausschnitt {
+    position: relative; overflow: hidden; border-radius: 12px;
+    width: 400px; height: 235px;
+  }
+  /* Quelle 2880 × 1800; Ausschnitt x 650–2250, y 660–1600 (1600 × 940), Faktor 0,25 */
+  .ausschnitt img { position: absolute; width: 720px; left: -162.5px; top: -165px; }
+
+  /* Einlass aus dem Warteraum */
+  .warteraum { right: 36px; top: 360px; width: 340px; padding: 26px 26px 24px; }
+  .warteraum .name { margin-top: 10px; font-size: 27px; font-weight: 500; }
+  .warteraum .seit { margin-top: 4px; font-size: 18px; color: #5f6b5e; }
+  .knopf {
+    margin-top: 20px; height: 52px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    background: #4f5d4e; color: #fff; font-size: 19px; font-weight: 500;
+  }
+  .knopf svg { width: 20px; height: 20px; }
+</style>
+</head>
+<body>
+  <div class="bild" id="bild">
+    <div class="ringe">
+      <i style="--d: 500px; --o: 0.18"></i>
+      <i style="--d: 700px; --o: 0.13"></i>
+      <i style="--d: 900px; --o: 0.09"></i>
+      <i style="--d: 1100px; --o: 0.06"></i>
+    </div>
+    <div class="flaeche"></div>
+
+    <div class="fenster">
+      <div class="leiste"><i></i><i></i><i></i><span class="adresse">demo.hxroom.de</span></div>
+      <img src="videocall.png" alt="">
+    </div>
+
+    <div class="karte kalender">
+      <div class="kopf">Buchungsseite · Freie Termine</div>
+      <div class="ausschnitt"><img src="../../apps/landing/public/screens/booking-page.webp" alt=""></div>
+    </div>
+
+    <div class="karte warteraum">
+      <div class="kopf">Im Warteraum</div>
+      <div class="name">Miriam Kastner</div>
+      <div class="seit">wartet seit 1 Min.</div>
+      <div class="knopf">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
+        Einlassen
+      </div>
+    </div>
+  </div>
+</body>
+</html>

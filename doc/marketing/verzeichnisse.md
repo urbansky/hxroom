@@ -157,7 +157,18 @@ Die Landingpage setzt einen Canonical-Tag auf `https://hxroom.de/`, damit die Va
 
 ## 9. Pflege
 
-- Jeder Eintrag bekommt eine Zeile in einer Liste: Plattform, Datum, Login-Konto, Status.
+- Jeder Eintrag bekommt eine Zeile in Abschnitt 10.
 - Bei neuen Funktionen oder einem neuen Preis alle Profile nachziehen.
 - Einmal im Quartal in der Analyse prüfen, welche Quellen Besucher bringen. Profile ohne Besucher nicht weiter ausbauen.
 - Bewertungen auf den Portalen beantworten, auch die kritischen.
+
+---
+
+## 10. Stand der Einträge
+
+| Plattform | Beantragt | Status | Bemerkung |
+|---|---|---|---|
+| OMR Reviews | 2026-12-01 | beantragt, wartet auf Freischaltung | Anmeldung über omr.com/de/reviews/b2b, kostenloses Grundprofil |
+| European Alternatives | 2026-12-01 | beantragt, Redaktion prüft den Vorschlag | Produktbild: `media/verzeichnisse/produktbild.png`. Die Kategorie „Appointment Scheduling Platforms“ setzt eine englische Website, öffentliche Preise und branchenunabhängige Software voraus |
+
+Status: beantragt → freigeschaltet oder abgelehnt. Bei Freischaltung die Adresse des Profils in die Bemerkung übernehmen.
