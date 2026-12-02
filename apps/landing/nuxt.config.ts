@@ -36,6 +36,10 @@ export default defineNuxtConfig({
 
   plausible: {
     domain: 'hxroom.de',
+    // Der Tracker selbst schließt nur genau `localhost` aus. Lokal läuft die Seite aber hinter
+    // Caddy unter hxroom.localhost und deren Subdomains, und die würden sonst mitgezählt.
+    ignoredHostnames: ['localhost', 'hxroom.localhost'],
+    ignoreSubDomains: true,
   },
 
   runtimeConfig: {
