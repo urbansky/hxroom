@@ -33,6 +33,9 @@ const anchors = [
           <li>
             <NuxtLink to="/handbuch" class="text-[14px] text-(--ui-text-muted) hover:text-(--ui-text) transition-colors no-underline">Handbuch</NuxtLink>
           </li>
+          <li>
+            <NuxtLink to="/blog" class="text-[14px] text-(--ui-text-muted) hover:text-(--ui-text) transition-colors no-underline">Blog</NuxtLink>
+          </li>
         </ul>
         <UButton
           :to="demoUrl"

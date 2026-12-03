@@ -81,9 +81,9 @@ export default defineNuxtConfig({
 
   nitro: {
     prerender: {
-      // /handbuch ausdrücklich: Der Crawler folgt sonst nur Links ab „/“. Von der Übersicht
-      // aus findet er alle Abschnitte und Seiten.
-      routes: ['/404.html', '/blog/rss.xml', '/handbuch', '/sitemap.xml', '/llms.txt', '/llms-full.txt'],
+      // /handbuch und /blog ausdrücklich: Der Crawler folgt sonst nur Links ab „/“. Von den
+      // Übersichten aus findet er alle Abschnitte, Seiten und Artikel.
+      routes: ['/404.html', '/blog', '/blog/rss.xml', '/handbuch', '/sitemap.xml', '/llms.txt', '/llms-full.txt'],
     },
     // Die Markdown-Dateien des Handbuchs im Rohtext für llms-full.txt und die .md-Fassungen
     // (server/utils/handbuch.ts). Die Collection hält den Text nur als Syntaxbaum.

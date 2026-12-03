@@ -3,6 +3,7 @@ title: Warum ein eigener Videoraum mehr wert ist als ein Zoom-Link
 description: Zoom-Links sind praktisch – aber sie senden eine Botschaft, die du vielleicht nicht senden willst. Über Branding, Vertrauen und was ein eigener Raum mit deiner Praxis macht.
 date: "2026-05-20"
 category: Praxistipps
+draft: true
 handbuch: [videocall/warteraum, fuer-klienten/warteraum, erste-schritte/was-ist-hxroom]
 ---
 
