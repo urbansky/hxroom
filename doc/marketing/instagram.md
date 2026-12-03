@@ -36,13 +36,27 @@ Impressum: hxroom.de/impressum
 
 Alle Texte zum Kopieren stehen in `media/instagram/profiltexte.txt`. Der Quellparameter im ersten Link macht Besuche aus Instagram in Plausible sichtbar (Abschnitt 8). Links lassen sich nur in der App ändern.
 
+### Story-Highlights
+
+Unter der Bio stehen drei Highlights. Sie zeigen neuen Besuchern auf einen Blick, wer hinter HxRoom steht, was sie hier lernen und wie das Produkt aussieht.
+
+| Highlight | Titelbild | Inhalt |
+|---|---|---|
+| Über mich | `media/instagram/highlights/ueber-mich.png` | Beitrag 3 |
+| Ratgeber | `media/instagram/highlights/ratgeber.png` | Beitrag 1, 4 und 5, danach jeder neue Ratgeber |
+| So geht's | `media/instagram/highlights/so-gehts.png` | Beitrag 6 |
+
+Die Titelbilder zeigen ein Salbei-Icon auf Creme und heben sich so vom grünen Profilbild ab. Sie sind 1080 × 1920 groß. Instagram schneidet daraus einen Kreis um die Mitte, deshalb steht das Icon genau dort. Quelle ist `media/instagram/beitraege.html`.
+
+Ein Highlight entsteht aus einer Story: Beitrag in die Story teilen, danach über „Zu Highlight hinzufügen“ einsortieren. Ältere Storys lassen sich aus dem Archiv nachtragen. Das Titelbild wählst du unter „Highlight bearbeiten“ → „Titelbild bearbeiten“ aus der Galerie. Instagram stellt das zuletzt ergänzte Highlight nach vorn, eine feste Reihenfolge gibt es nicht.
+
 ---
 
 ## 3. Stufen
 
 | Stufe | Inhalt | Aufwand | Weiter, wenn |
 |---|---|---|---|
-| 1 – Grundausstattung | Profil vollständig, sechs Grundbeiträge (Abschnitt 6) | einmalig ein bis zwei Tage | alle sechs Beiträge online sind |
+| 1 – Grundausstattung | Profil vollständig, drei Story-Highlights (Abschnitt 2), sechs Grundbeiträge (Abschnitt 6) | einmalig ein bis zwei Tage | alle sechs Beiträge online und in den Highlights einsortiert sind |
 | 2 – Regelbetrieb | ein Beitrag pro Woche nach festem Wechsel, zehn Minuten Austausch pro Woche | rund eine Stunde pro Woche | nach zwölf Wochen die Auswertung trägt (Abschnitt 8) |
 | 3 – Ausbau | zusätzlich Coach-Interviews, Reels mit Stefan vor der Kamera | rund zwei Stunden pro Woche | – |
 
@@ -198,7 +212,7 @@ HxRoom ist in der Beta und kostenlos. Link in der Bio.
 
 1. Beitrag nach dem Wechsel aus Abschnitt 4 wählen und aus LinkedIn, Blog oder einer Rückmeldung ableiten.
 2. Bilder erstellen, Bildunterschrift kürzen, Beitrag einplanen.
-3. Beitrag in die Story teilen.
+3. Beitrag in die Story teilen, Ratgeber zusätzlich ins Highlight „Ratgeber“.
 4. Zehn Minuten Austausch: Kommentare und Nachrichten beantworten, bei Coachs sinnvoll kommentieren.
 
 **Austausch**
